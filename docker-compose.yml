@@ -1,0 +1,12 @@
+# Docker compose dev
+services:
+  # Base de données MongoDB
+  mongo:
+    image: mongo:6
+    restart: always # Redémarre le conteneur automatiquement en cas de panne
+    ports:
+      - 27018:27017
+    volumes:
+      - ../mongo-dev:/data/db # Persiste les données localement
+      # Ici ./mongo-dev est le répértoire ou les donneés seront stocké localement
+      # et /data/db est le répértoire du container ou sont stocké les données
