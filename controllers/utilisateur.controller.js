@@ -48,6 +48,18 @@ class UtilisateurController {
       res.status(500).json({ error: error.message });
     }
   }
+
+  async deleteUtilisateur(req, res) {
+    try {
+      const { utilisateurId } = req.params;
+      const deletedUtilisateur = await UtilisateurService.deleteUtilisateur(
+        utilisateurId
+      );
+      res.status(200).json(deletedUtilisateur);
+    } catch (error) {
+      res.status(500).json({ error: error.message });
+    }
+  }
 }
 
 module.exports = new UtilisateurController();
