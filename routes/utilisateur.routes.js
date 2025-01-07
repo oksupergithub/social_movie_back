@@ -1,0 +1,9 @@
+const express = require("express");
+const router = require("express").Router();
+const UtilisateurController = require("../controllers/utilisateur.controller");
+
+router.get("/", UtilisateurController.getAllUtilisateurs);
+router.get("/:utilisateurId", UtilisateurController.getUtilisateurById);
+router.post("/", UtilisateurController.createUtilisateur);
+
+module.exports = router;
