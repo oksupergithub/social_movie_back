@@ -34,6 +34,20 @@ class UtilisateurController {
       res.status(500).json({ error: error.message });
     }
   }
+
+  async updateUtilisateur(req, res) {
+    try {
+      const { utilisateurId } = req.params;
+      const utilisateur = req.body;
+      const updatedUtilisateur = await UtilisateurService.updateUtilisateur(
+        utilisateurId,
+        utilisateur
+      );
+      res.status(200).json(updatedUtilisateur);
+    } catch (error) {
+      res.status(500).json({ error: error.message });
+    }
+  }
 }
 
 module.exports = new UtilisateurController();
