@@ -1,5 +1,4 @@
 const FicheFilmService = require("../services/ficheFilm.service.js");
-const FicheFilm = require("../models/ficheFilm.modele.js");
 
 class FicheFilmController {
   async getAllFicheFilms(req, res) {

@@ -16,4 +16,10 @@ utilisateurSchema.virtual("fichesFilm", {
   foreignField: "utilisateur", // Le champ dans FicheFilm qui contient la référence
 });
 
+utilisateurSchema.virtual("listeFilm", {
+  ref: "ListeFilm", // Le modèle à utiliser
+  localField: "_id", // Le champ local à faire correspondre
+  foreignField: "utilisateur", // Le champ utilisateur dans ListeFilm stocke l'ID de l'utilisateur
+});
+
 module.exports = mongoose.model("Utilisateur", utilisateurSchema);
