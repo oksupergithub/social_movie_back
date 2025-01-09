@@ -1,6 +1,6 @@
-const moongoose = require("mongoose");
+const mongoose = require("mongoose");
 
-const ficheFilmSchema = new moongoose.Schema({
+const ficheFilmSchema = new mongoose.Schema({
   titre: { type: String, required: true },
   image: { type: String },
   plateforme: { type: String, required: true },
@@ -9,6 +9,12 @@ const ficheFilmSchema = new moongoose.Schema({
   dateSortie: { type: Date, required: true },
   commentaire: { type: String },
   note: { type: Number },
+
+  utilisateur: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Utilisateur",
+    required: true,
+  },
 });
 
-module.exports = moongoose.model("FicheFilm", ficheFilmSchema);
+module.exports = mongoose.model("FicheFilm", ficheFilmSchema);

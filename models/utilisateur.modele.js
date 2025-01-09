@@ -9,9 +9,11 @@ const utilisateurSchema = new mongoose.Schema({
   date_creation: { type: Date, default: Date.now },
 });
 
-utilisateurSchema.pre("save", function (next) {
-  console.log("Tentative de sauvegarde d'un utilisateur:", this);
-  next();
+// Ajout d'un champ virtuel pour accéder aux fiches de film
+utilisateurSchema.virtual("fichesFilm", {
+  ref: "FicheFilm", // Le modèle à utiliser
+  localField: "_id", // Le champ local à faire correspondre
+  foreignField: "utilisateur", // Le champ dans FicheFilm qui contient la référence
 });
 
 module.exports = mongoose.model("Utilisateur", utilisateurSchema);

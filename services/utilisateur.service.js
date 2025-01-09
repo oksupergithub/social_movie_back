@@ -1,17 +1,6 @@
 const Utilisateur = require("../models/utilisateur.modele.js");
 
 class UtilisateurService {
-  async createUtilisateur(utilisateur) {
-    try {
-      const nouvelUtilisateur = new Utilisateur(utilisateur);
-      nouvelUtilisateur.save();
-      return nouvelUtilisateur;
-    } catch (error) {
-      console.error(`Erreur dans createUtilisateur services: ${error.message}`);
-      throw error;
-    }
-  }
-
   async getAllUtilisateurs() {
     try {
       const utilisateurs = await Utilisateur.find();
@@ -32,6 +21,17 @@ class UtilisateurService {
       console.error(
         `Erreur dans getUtilisateurById services: ${error.message}`
       );
+      throw error;
+    }
+  }
+
+  async createUtilisateur(utilisateur) {
+    try {
+      const nouvelUtilisateur = new Utilisateur(utilisateur);
+      nouvelUtilisateur.save();
+      return nouvelUtilisateur;
+    } catch (error) {
+      console.error(`Erreur dans createUtilisateur services: ${error.message}`);
       throw error;
     }
   }
