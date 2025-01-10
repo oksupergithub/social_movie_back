@@ -1,10 +1,10 @@
-const UtilisateurService = require("../services/utilisateur.service.js");
+const utilisateurService = require("../services/utilisateur.service.js");
 const Utilisateur = require("../models/utilisateur.modele.js");
 
 class UtilisateurController {
   async getAllUtilisateurs(req, res) {
     try {
-      const utilisateurs = await UtilisateurService.getAllUtilisateurs();
+      const utilisateurs = await utilisateurService.getAllUtilisateurs();
       res.status(200).json(utilisateurs);
     } catch (error) {
       res.status(500).json({ error: error.message });
@@ -14,7 +14,7 @@ class UtilisateurController {
   async getUtilisateurById(req, res) {
     try {
       const { utilisateurId } = req.params;
-      const utilisateur = await UtilisateurService.getUtilisateurById(
+      const utilisateur = await utilisateurService.getUtilisateurById(
         utilisateurId
       );
       res.status(200).json(utilisateur);
@@ -26,7 +26,7 @@ class UtilisateurController {
   async createUtilisateur(req, res) {
     try {
       const utilisateur = req.body;
-      const nouvelUtilisateur = await UtilisateurService.createUtilisateur(
+      const nouvelUtilisateur = await utilisateurService.createUtilisateur(
         utilisateur
       );
       res.status(201).json(nouvelUtilisateur);
@@ -39,7 +39,7 @@ class UtilisateurController {
     try {
       const { utilisateurId } = req.params;
       const utilisateur = req.body;
-      const updatedUtilisateur = await UtilisateurService.updateUtilisateur(
+      const updatedUtilisateur = await utilisateurService.updateUtilisateur(
         utilisateurId,
         utilisateur
       );
@@ -52,7 +52,7 @@ class UtilisateurController {
   async deleteUtilisateur(req, res) {
     try {
       const { utilisateurId } = req.params;
-      const deletedUtilisateur = await UtilisateurService.deleteUtilisateur(
+      const deletedUtilisateur = await utilisateurService.deleteUtilisateur(
         utilisateurId
       );
       res.status(200).json(deletedUtilisateur);

@@ -1,10 +1,10 @@
-const HistoriqueCopieListeService = require("../services/historiqueCopieListe.js");
+const historiqueCopieListeService = require("../services/historiqueCopieListe.js");
 
 class HistoriqueCopieListeController {
   async getAllHistoriqueCopieListes(req, res) {
     try {
       const historiqueCopieListes =
-        await HistoriqueCopieListeService.getAllHistoriqueCopieListes();
+        await historiqueCopieListeService.getAllHistoriqueCopieListes();
       res.status(200).json(historiqueCopieListes);
     } catch (error) {
       console.error(
@@ -18,7 +18,7 @@ class HistoriqueCopieListeController {
     try {
       const { historiqueCopieListeId } = req.params;
       const historiqueCopieListe =
-        await HistoriqueCopieListeService.getHistoriqueCopieListeById(
+        await historiqueCopieListeService.getHistoriqueCopieListeById(
           historiqueCopieListeId
         );
       res.status(200).json(historiqueCopieListe);
@@ -34,7 +34,7 @@ class HistoriqueCopieListeController {
     try {
       const historiqueCopieListe = req.body;
       const nouveauHistoriqueCopieListe =
-        await HistoriqueCopieListeService.createHistoriqueCopieListe(
+        await historiqueCopieListeService.createHistoriqueCopieListe(
           historiqueCopieListe
         );
       res.status(201).json(nouveauHistoriqueCopieListe);
@@ -51,7 +51,7 @@ class HistoriqueCopieListeController {
       const { historiqueCopieListeId } = req.params;
       const historiqueCopieListe = req.body;
       const updatedHistoriqueCopieListe =
-        await HistoriqueCopieListeService.updateHistoriqueCopieListe(
+        await historiqueCopieListeService.updateHistoriqueCopieListe(
           historiqueCopieListeId,
           historiqueCopieListe
         );
@@ -68,7 +68,7 @@ class HistoriqueCopieListeController {
     try {
       const { historiqueCopieListeId } = req.params;
       const deletedHistoriqueCopieListe =
-        await HistoriqueCopieListeService.deleteHistoriqueCopieListe(
+        await historiqueCopieListeService.deleteHistoriqueCopieListe(
           historiqueCopieListeId
         );
       res.status(200).json(deletedHistoriqueCopieListe);

@@ -1,11 +1,11 @@
 const express = require("express");
 const router = require("express").Router();
-const UtilisateurController = require("../controllers/utilisateur.controller");
+const utilisateurController = require("../controllers/utilisateur.controller");
 
-router.get("/", UtilisateurController.getAllUtilisateurs);
-router.get("/:utilisateurId", UtilisateurController.getUtilisateurById);
-router.post("/", UtilisateurController.createUtilisateur);
-router.put("/:utilisateurId", UtilisateurController.updateUtilisateur);
-router.delete("/:utilisateurId", UtilisateurController.deleteUtilisateur);
+router.get("/", utilisateurController.getAllUtilisateurs);
+router.get("/:utilisateurId", utilisateurController.getUtilisateurById);
+router.post("/", utilisateurController.createUtilisateur);
+router.put("/:utilisateurId", utilisateurController.updateUtilisateur);
+router.delete("/:utilisateurId", utilisateurController.deleteUtilisateur);
 
 module.exports = router;

@@ -1,9 +1,9 @@
-const ListeFilmService = require("../services/listeFilm.service.js");
+const listeFilmService = require("../services/listeFilm.service.js");
 
 class ListeFilmController {
   async getAllListeFilms(req, res) {
     try {
-      const listeFilms = await ListeFilmService.getAllListeFilms();
+      const listeFilms = await listeFilmService.getAllListeFilms();
       res.status(200).json(listeFilms);
     } catch (error) {
       console.error(
@@ -13,10 +13,25 @@ class ListeFilmController {
     }
   }
 
+  async getUtilisateurListeFilms(req, res) {
+    try {
+      const { utilisateurId } = req.params;
+      const listeFilms = await listeFilmService.getUtilisateurListeFilms(
+        utilisateurId
+      );
+      res.status(200).json(listeFilms);
+    } catch (error) {
+      console.error(
+        `Erreur dans getUtilisateurListeFilms controller: ${error.message}`
+      );
+      res.status(500).json({ error: error.message });
+    }
+  }
+
   async getListeFilmById(req, res) {
     try {
       const { listeFilmId } = req.params;
-      const listeFilm = await ListeFilmService.getListeFilmById(listeFilmId);
+      const listeFilm = await listeFilmService.getListeFilmById(listeFilmId);
       res.status(200).json(listeFilm);
     } catch (error) {
       console.error(
@@ -26,10 +41,13 @@ class ListeFilmController {
     }
   }
 
+  // Liste toujours associé à un utilisateur
   async createListeFilm(req, res) {
     try {
+      const { utilisateurId } = req.params;
       const listeFilm = req.body;
-      const nouvelleListeFilm = await ListeFilmService.createListeFilm(
+      const nouvelleListeFilm = await listeFilmService.createListeFilm(
+        utilisateurId,
         listeFilm
       );
       res.status(201).json(nouvelleListeFilm);
@@ -41,9 +59,11 @@ class ListeFilmController {
 
   async updateListeFilm(req, res) {
     try {
+      const { utilisateurId } = req.params;
       const { listeFilmId } = req.params;
       const listeFilm = req.body;
-      const updatedListeFilm = await ListeFilmService.updateListeFilm(
+      const updatedListeFilm = await listeFilmService.updateListeFilm(
+        utilisateurId,
         listeFilmId,
         listeFilm
       );
@@ -56,8 +76,10 @@ class ListeFilmController {
 
   async deleteListeFilm(req, res) {
     try {
+      const { utilisateurId } = req.params;
       const { listeFilmId } = req.params;
-      const deletedListeFilm = await ListeFilmService.deleteListeFilm(
+      const deletedListeFilm = await listeFilmService.deleteListeFilm(
+        utilisateurId,
         listeFilmId
       );
       res.status(200).json(deletedListeFilm);

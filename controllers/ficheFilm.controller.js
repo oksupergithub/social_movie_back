@@ -1,9 +1,9 @@
-const FicheFilmService = require("../services/ficheFilm.service.js");
+const ficheFilmService = require("../services/ficheFilm.service.js");
 
 class FicheFilmController {
   async getAllFicheFilms(req, res) {
     try {
-      const ficheFilms = await FicheFilmService.getAllFicheFilms();
+      const ficheFilms = await ficheFilmService.getAllFicheFilms();
       res.status(200).json(ficheFilms);
     } catch (error) {
       res.status(500).json({ error: error.message });
@@ -13,7 +13,7 @@ class FicheFilmController {
   async getFicheFilmById(req, res) {
     try {
       const { ficheFilmId } = req.params;
-      const ficheFilm = await FicheFilmService.getFicheFilmById(ficheFilmId);
+      const ficheFilm = await ficheFilmService.getFicheFilmById(ficheFilmId);
       res.status(200).json(ficheFilm);
     } catch (error) {
       res.status(500).json({ error: error.message });
@@ -23,7 +23,7 @@ class FicheFilmController {
   async createFicheFilm(req, res) {
     try {
       const ficheFilm = req.body;
-      const nouvelleFicheFilm = await FicheFilmService.createFicheFilm(
+      const nouvelleFicheFilm = await ficheFilmService.createFicheFilm(
         ficheFilm
       );
       res.status(201).json(nouvelleFicheFilm);
@@ -36,7 +36,7 @@ class FicheFilmController {
     try {
       const { ficheFilmId } = req.params;
       const ficheFilm = req.body;
-      const updatedFicheFilm = await FicheFilmService.updateFicheFilm(
+      const updatedFicheFilm = await ficheFilmService.updateFicheFilm(
         ficheFilmId,
         ficheFilm
       );
@@ -49,7 +49,7 @@ class FicheFilmController {
   async deleteFicheFilm(req, res) {
     try {
       const { ficheFilmId } = req.params;
-      const deletedFicheFilm = await FicheFilmService.deleteFicheFilm(
+      const deletedFicheFilm = await ficheFilmService.deleteFicheFilm(
         ficheFilmId
       );
       res.status(200).json(deletedFicheFilm);
