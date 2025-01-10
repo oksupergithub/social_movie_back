@@ -1,9 +1,9 @@
 const ListeFilm = require("../models/listeFilm.modele.js");
 
 class ListeFilmService {
-  async getAllListeFilms() {
+  async getAllListeFilms(utilisateurId) {
     try {
-      const listeFilms = await ListeFilm.find();
+      const listeFilms = await ListeFilm.find({ utilisateur: utilisateurId });
       return listeFilms;
     } catch (error) {
       console.error(`Erreur dans getAllListeFilms services: ${error.message}`);
@@ -11,9 +11,11 @@ class ListeFilmService {
     }
   }
 
-  async getListeFilmById(id) {
+  async getListeFilmById(listeFilmId) {
     try {
-      const listeFilm = await ListeFilm.findById(id);
+      const listeFilm = await ListeFilm.findOne({
+        _id: listeFilmId,
+      });
       return listeFilm;
     } catch (error) {
       console.error(`Erreur dans getListeFilmById services: ${error.message}`);
@@ -21,10 +23,13 @@ class ListeFilmService {
     }
   }
 
-  async createListeFilm(listeFilm) {
+  async createListeFilm(utilisateurId, listeFilm) {
     try {
-      const nouvelleListeFilm = new ListeFilm(listeFilm);
-      nouvelleListeFilm.save();
+      const nouvelleListeFilm = await ListeFilm.create({
+        ...listeFilm,
+        utilisateur: utilisateurId,
+        date_creation: new Date(),
+      });
       return nouvelleListeFilm;
     } catch (error) {
       console.error(`Erreur dans createListeFilm services: ${error.message}`);
@@ -32,11 +37,11 @@ class ListeFilmService {
     }
   }
 
-  async updateListeFilm(id, listeFilm) {
+  async updateListeFilm(utilisateurId, listFilmId, listeFilm) {
     try {
-      const updatedListeFilm = await ListeFilm.findByIdAndUpdate(
-        id,
-        listeFilm,
+      const updatedListeFilm = await ListeFilm.findOneAndUpdate(
+        { _id: listFilmId, utilisateur: utilisateurId },
+        { $set: { ...listeFilm } },
         { new: true }
       );
       return updatedListeFilm;
@@ -46,9 +51,12 @@ class ListeFilmService {
     }
   }
 
-  async deleteListeFilm(id) {
+  async deleteListeFilm(listFilmId, utilisateurId) {
     try {
-      const deletedListeFilm = await ListeFilm.findByIdAndDelete(id);
+      const deletedListeFilm = await ListeFilm.findOneAndDelete({
+        _id: listFilmId,
+        utilisateur: utilisateurId,
+      });
       return deletedListeFilm;
     } catch (error) {
       console.error(`Erreur dans deleteListeFilm services: ${error.message}`);
