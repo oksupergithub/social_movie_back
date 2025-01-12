@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const listFilmSchema = new mongoose.Schema({
   nom: { type: String, required: true },
@@ -18,4 +18,6 @@ const listFilmSchema = new mongoose.Schema({
   ],
 });
 
-module.exports = mongoose.model("ListeFilm", listFilmSchema);
+const ListeFilm = mongoose.model("ListeFilm", listFilmSchema);
+
+export default ListeFilm;

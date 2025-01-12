@@ -1,5 +1,4 @@
-const Utilisateur = require("../models/utilisateur.modele.js");
-
+import Utilisateur from "../models/utilisateur.modele.js";
 class UtilisateurService {
   async getAllUtilisateurs() {
     try {
@@ -62,4 +61,4 @@ class UtilisateurService {
   }
 }
 
-module.exports = new UtilisateurService();
+export default new UtilisateurService();

@@ -1,4 +1,4 @@
-const HistoriqueCopieListe = require("../models/historiqueCopieListe.modele.js");
+import HistoriqueCopieListe from "../models/historiqueCopieListe.modele.js";
 
 class HistoriqueCopieListeService {
   async getAllHistoriqueCopieListes() {
@@ -69,4 +69,4 @@ class HistoriqueCopieListeService {
   }
 }
 
-module.exports = new HistoriqueCopieListeService();
+export default new HistoriqueCopieListeService();

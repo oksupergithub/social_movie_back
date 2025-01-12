@@ -1,19 +1,19 @@
-const Router = require("express").Router();
-const HistoriqueCopieListeController = require("../controllers/historiqueCopieListe.controller");
-
-Router.get("/", HistoriqueCopieListeController.getAllHistoriqueCopieListes);
+import express from "express";
+import historiqueCopieListeController from "../controllers/historiqueCopieListe.controller.js";
+const Router = express.Router();
+Router.get("/", historiqueCopieListeController.getAllHistoriqueCopieListes);
 Router.get(
   "/:historiqueCopieListeId",
-  HistoriqueCopieListeController.getHistoriqueCopieListeById
+  historiqueCopieListeController.getHistoriqueCopieListeById
 );
-Router.post("/", HistoriqueCopieListeController.createHistoriqueCopieListe);
+Router.post("/", historiqueCopieListeController.createHistoriqueCopieListe);
 Router.put(
   "/:historiqueCopieListeId",
-  HistoriqueCopieListeController.updateHistoriqueCopieListe
+  historiqueCopieListeController.updateHistoriqueCopieListe
 );
 Router.delete(
   "/:historiqueCopieListeId",
-  HistoriqueCopieListeController.deleteHistoriqueCopieListe
+  historiqueCopieListeController.deleteHistoriqueCopieListe
 );
 
-module.exports = Router;
+export default Router;

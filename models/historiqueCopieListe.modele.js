@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const historiqueCopieListeSchema = new mongoose.Schema({
   nomListe: { type: String, required: true },
@@ -20,7 +20,9 @@ const historiqueCopieListeSchema = new mongoose.Schema({
   },
 });
 
-module.exports = mongoose.model(
+const HistoriqueCopieListe = mongoose.model(
   "HistoriqueCopieListe",
   historiqueCopieListeSchema
 );
+
+export default HistoriqueCopieListe;

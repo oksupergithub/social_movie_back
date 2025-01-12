@@ -1,5 +1,4 @@
-const listeFilmService = require("../services/listeFilm.service.js");
-
+import listeFilmService from "../services/listeFilm.service.js"; // Importez votre service
 class ListeFilmController {
   async getAllListeFilms(req, res) {
     try {
@@ -94,6 +93,30 @@ class ListeFilmController {
       res.status(500).json({ error: error.message });
     }
   }
+
+  async addFilmToListeFilm(req, res) {
+    try {
+      const { utilisateurId } = req.query;
+      const { listeFilmId } = req.params;
+      const { filmId } = req.body;
+
+      if (utilisateurId) {
+        const updatedListeFilm = await listeFilmService.addFilmToListeFilm(
+          utilisateurId,
+          listeFilmId,
+          filmId
+        );
+        res.status(200).json(updatedListeFilm);
+      } else {
+        res.status(400).json({ error: "UtilisateurId manquant" });
+      }
+    } catch (error) {
+      console.error(
+        `Erreur dans addFilmToListeFilm controller: ${error.message}`
+      );
+      res.status(500).json({ error: error.message });
+    }
+  }
 }
 
-module.exports = new ListeFilmController();
+export default new ListeFilmController();

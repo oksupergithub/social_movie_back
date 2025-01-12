@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const utilisateurSchema = new mongoose.Schema({
   nom: { type: String, required: true },
@@ -22,4 +22,6 @@ utilisateurSchema.virtual("listeFilm", {
   foreignField: "utilisateur", // Le champ utilisateur dans ListeFilm stocke l'ID de l'utilisateur
 });
 
-module.exports = mongoose.model("Utilisateur", utilisateurSchema);
+const Utilisateur = mongoose.model("Utilisateur", utilisateurSchema);
+
+export default Utilisateur;

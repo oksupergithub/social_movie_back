@@ -1,5 +1,4 @@
-const ListeFilm = require("../models/listeFilm.modele.js");
-
+import ListeFilm from "../models/listeFilm.modele.js";
 class ListeFilmService {
   async getAllListeFilms(utilisateurId) {
     try {
@@ -63,6 +62,10 @@ class ListeFilmService {
       throw error;
     }
   }
+
+  // async addFilmToListeFilm(utilisateurId, listFilmId, filmId) {
+  //   try {
+  //     const updatedListeFilm = await ListeFilm.findOneAndUpdate(
 }
 
-module.exports = new ListeFilmService();
+export default new ListeFilmService();

@@ -1,6 +1,4 @@
-const utilisateurService = require("../services/utilisateur.service.js");
-const Utilisateur = require("../models/utilisateur.modele.js");
-
+import utilisateurService from "../services/utilisateur.service.js";
 class UtilisateurController {
   async getAllUtilisateurs(req, res) {
     try {
@@ -62,4 +60,4 @@ class UtilisateurController {
   }
 }
 
-module.exports = new UtilisateurController();
+export default new UtilisateurController();
