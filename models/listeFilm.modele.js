@@ -10,12 +10,6 @@ const listFilmSchema = new mongoose.Schema({
     ref: "Utilisateur",
     required: true,
   },
-  fichesFilm: [
-    {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "FicheFilm",
-    },
-  ],
 });
 
 const ListeFilm = mongoose.model("ListeFilm", listFilmSchema);
