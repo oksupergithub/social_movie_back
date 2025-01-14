@@ -4,10 +4,6 @@ import authMiddleware from "../services/auth.middleware.js";
 
 const router = express.Router();
 router.post("/inscription", authController.inscription);
-router.post(
-  "/connexion",
-  authMiddleware.verifierToken,
-  authController.connexion
-);
+router.post("/connexion", authController.connexion);
 
 export default router;
