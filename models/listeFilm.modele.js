@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const listFilmSchema = new mongoose.Schema({
+const ListFilmSchema = new mongoose.Schema({
   nom: { type: String, required: true },
   description: { type: String },
   date_creation: { type: Date, required: true },
@@ -12,6 +12,6 @@ const listFilmSchema = new mongoose.Schema({
   },
 });
 
-const ListeFilm = mongoose.model("ListeFilm", listFilmSchema);
+const ListeFilm = mongoose.model("ListeFilm", ListFilmSchema);
 
 export default ListeFilm;

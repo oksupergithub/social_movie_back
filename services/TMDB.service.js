@@ -1,6 +1,5 @@
 import ky from "ky-universal";
-import { config } from "../config.js";
-console.log("A. Début de TMDB.service.js");
+import config from "../config.js";
 
 class TMDBService {
   constructor() {
