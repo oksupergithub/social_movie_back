@@ -105,12 +105,13 @@ class ListeFilmController {
   async clonerListeFilm(req, res) {
     try {
       const utilisateurId = req.utilisateurId;
-      const { sourceListeFilmId } = req.params;
+      const { listeFilmId } = req.params;
 
       if (utilisateurId) {
-        const sourceListeFilm = await listeFilmService.findById(
-          sourceListeFilmId
+        const sourceListeFilm = await listeFilmService.getListeFilmById(
+          listeFilmId
         );
+        console.log("Liste a cloné (source) : ", sourceListeFilm);
         if (!sourceListeFilm) {
           return res
             .status(404)

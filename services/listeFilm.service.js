@@ -63,14 +63,17 @@ class ListeFilmService {
     }
   }
 
-  //  async addFilmToListeFilm(utilisateurId, listFilmId, filmId) {
-  //    try {
-  //     const updatedListeFilm = await ListeFilm.findOneAndUpdate(
-  //       { _id: listFilmId, utilisateur: utilisateurId },
-  //       { $addToSet: { films: filmId } },
-  //       { new: true }
-  //     );
-  //     return updatedListeFilm;
-  //    }
+  // async clonerListeFilm(utilisateurId, listFilmId) {
+  //   try {
+  //     const clonedListeFilm = await ListeFilm.findOne({
+  //       _id: listFilmId,
+  //       utilisateur: utilisateurId,
+  //     });
+  //     return clonedListeFilm;
+  //   } catch (error) {
+  //     console.error(`Erreur dans clonerListeFilm services: ${error.message}`);
+  //     throw error;
+  //   }
+  // }
 }
 export default new ListeFilmService();
