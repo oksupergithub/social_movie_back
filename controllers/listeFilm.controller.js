@@ -35,16 +35,18 @@ class ListeFilmController {
   async createListeFilm(req, res) {
     try {
       const utilisateurId = req.utilisateurId;
-      const { nom, description } = req.body;
+      const { nom, description, films } = req.body;
 
       if (!nom) {
         return res.status(400).json({ error: "Nom de la liste manquant" });
       }
 
+      films = Array.isArray(films) ? films.map(Number).filter(Boolean) : []; // Convertit les éléments en nombres et supprime les valeurs falsy
+
       if (utilisateurId) {
         const nouvelleListeFilm = await listeFilmService.createListeFilm(
           utilisateurId,
-          { nom, description }
+          { nom, description, films }
         );
         res.status(201).json(nouvelleListeFilm);
       } else {
@@ -60,13 +62,15 @@ class ListeFilmController {
     try {
       const utilisateurId = req.utilisateurId;
       const { listeFilmId } = req.params;
-      const { nom, description } = req.body;
+      let { nom, description, films } = req.body;
+
+      films = Array.isArray(films) ? films.map(Number).filter(Boolean) : []; // Convertit les éléments en nombres et supprime les valeurs falsy
 
       if (utilisateurId) {
         const updatedListeFilm = await listeFilmService.updateListeFilm(
           utilisateurId,
           listeFilmId,
-          { nom, description }
+          { nom, description, films }
         );
         res.status(200).json(updatedListeFilm);
       } else {

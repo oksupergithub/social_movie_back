@@ -63,9 +63,14 @@ class ListeFilmService {
     }
   }
 
-  // async addFilmToListeFilm(utilisateurId, listFilmId, filmId) {
-  //   try {
+  //  async addFilmToListeFilm(utilisateurId, listFilmId, filmId) {
+  //    try {
   //     const updatedListeFilm = await ListeFilm.findOneAndUpdate(
+  //       { _id: listFilmId, utilisateur: utilisateurId },
+  //       { $addToSet: { films: filmId } },
+  //       { new: true }
+  //     );
+  //     return updatedListeFilm;
+  //    }
 }
-
 export default new ListeFilmService();
