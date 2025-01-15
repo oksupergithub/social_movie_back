@@ -102,26 +102,34 @@ class ListeFilmController {
     }
   }
 
-  async addFilmToListeFilm(req, res) {
+  async clonerListeFilm(req, res) {
     try {
       const utilisateurId = req.utilisateurId;
-      const { listeFilmId } = req.params;
-      const { filmId } = req.body;
+      const { sourceListeFilmId } = req.params;
 
       if (utilisateurId) {
-        const updatedListeFilm = await listeFilmService.addFilmToListeFilm(
-          utilisateurId,
-          listeFilmId,
-          filmId
+        const sourceListeFilm = await listeFilmService.findById(
+          sourceListeFilmId
         );
-        res.status(200).json(updatedListeFilm);
+        if (!sourceListeFilm) {
+          return res
+            .status(404)
+            .json({ error: "ListeFilm source introuvable" });
+        }
+        const nouvelleListeFilm = await listeFilmService.createListeFilm(
+          utilisateurId,
+          {
+            nom: sourceListeFilm.nom,
+            description: sourceListeFilm.description,
+            films: sourceListeFilm.films,
+          }
+        );
+        res.status(201).json(nouvelleListeFilm);
       } else {
         res.status(400).json({ error: "UtilisateurId manquant" });
       }
     } catch (error) {
-      console.error(
-        `Erreur dans addFilmToListeFilm controller: ${error.message}`
-      );
+      console.error(`Erreur dans clonerListeFilm controller: ${error.message}`);
       res.status(500).json({ error: error.message });
     }
   }

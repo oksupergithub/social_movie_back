@@ -28,6 +28,10 @@ router.delete(
   authMiddleware.verifierToken,
   listeFilmController.deleteListeFilm
 );
-// router.post("/:listeFilmId/films/:filmId", listeFilmController.addFilmToListeFilm);
+router.post(
+  "/:listeFilmId/cloner",
+  authMiddleware.verifierToken,
+  listeFilmController.clonerListeFilm
+);
 
 export default router;
