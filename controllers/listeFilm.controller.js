@@ -1,4 +1,5 @@
-import listeFilmService from "../services/listeFilm.service.js"; // Importez votre service
+import listeFilmService from "../services/listeFilm.service.js";
+import historiqueCopieListeService from "../services/historiqueCopieListe.service.js";
 class ListeFilmController {
   async getAllListeFilms(req, res) {
     try {
@@ -125,6 +126,15 @@ class ListeFilmController {
             films: sourceListeFilm.films,
           }
         );
+        // Ajout d'une entrée HistoriqueCopieListe
+        await historiqueCopieListeService.createHistoriqueCopieListe({
+          nomListe: sourceListeFilm.nom,
+          date_copie: new Date(),
+          copie_depuis: sourceListeFilm._id,
+          copie_vers: nouvelleListeFilm._id,
+          utilisateur: utilisateurId,
+        });
+
         res.status(201).json(nouvelleListeFilm);
       } else {
         res.status(400).json({ error: "UtilisateurId manquant" });
