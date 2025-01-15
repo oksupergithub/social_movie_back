@@ -3,18 +3,17 @@ import config from "../config.js";
 
 class AuthMiddleware {
   static verifierToken(req, res, next) {
-    try {
-      const token = req.cookies.jwt;
-      if (!token) {
-        return res.status(401).json({ error: "Accès refusé : token manquant" });
-      }
-      const decodeToken = jwt.verify(token, config.JWT_SECRET);
-      console.log("Utilisateur décodé :", decodeToken.utilisateur);
-      req.utilisateur = decodeToken.utilisateur;
+    const token = req.cookies.jwt;
+    if (!token) {
+      return res.status(401).json({ error: "Accès refusé : token manquant" });
+    }
 
+    try {
+      const decodeToken = jwt.verify(token, config.JWT_SECRET);
+      req.utilisateurId = decodeToken.utilisateur._id;
       next();
     } catch (error) {
-      res.status(403).json({ message: "Token invalide" });
+      return res.status(403).json({ error: "Token invalide" });
     }
   }
 }

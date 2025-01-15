@@ -2,7 +2,7 @@ import listeFilmService from "../services/listeFilm.service.js"; // Importez vot
 class ListeFilmController {
   async getAllListeFilms(req, res) {
     try {
-      const { utilisateurId } = req.query;
+      const utilisateurId = req.utilisateurId;
 
       let listeFilms;
 
@@ -34,13 +34,17 @@ class ListeFilmController {
   // Liste toujours associé à un utilisateur
   async createListeFilm(req, res) {
     try {
-      const { utilisateurId } = req.query;
+      const utilisateurId = req.utilisateurId;
+      const { nom, description } = req.body;
+
+      if (!nom) {
+        return res.status(400).json({ error: "Nom de la liste manquant" });
+      }
 
       if (utilisateurId) {
-        const listeFilm = req.body;
         const nouvelleListeFilm = await listeFilmService.createListeFilm(
           utilisateurId,
-          listeFilm
+          { nom, description }
         );
         res.status(201).json(nouvelleListeFilm);
       } else {
@@ -54,15 +58,15 @@ class ListeFilmController {
 
   async updateListeFilm(req, res) {
     try {
-      const { utilisateurId } = req.query;
+      const utilisateurId = req.utilisateurId;
       const { listeFilmId } = req.params;
+      const { nom, description } = req.body;
 
       if (utilisateurId) {
-        const listeFilm = req.body;
         const updatedListeFilm = await listeFilmService.updateListeFilm(
           utilisateurId,
           listeFilmId,
-          listeFilm
+          { nom, description }
         );
         res.status(200).json(updatedListeFilm);
       } else {
@@ -76,7 +80,7 @@ class ListeFilmController {
 
   async deleteListeFilm(req, res) {
     try {
-      const { utilisateurId } = req.query;
+      const utilisateurId = req.utilisateurId;
       const { listeFilmId } = req.params;
 
       if (utilisateurId) {
@@ -96,7 +100,7 @@ class ListeFilmController {
 
   async addFilmToListeFilm(req, res) {
     try {
-      const { utilisateurId } = req.query;
+      const utilisateurId = req.utilisateurId;
       const { listeFilmId } = req.params;
       const { filmId } = req.body;
 
