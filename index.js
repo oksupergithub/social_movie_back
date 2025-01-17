@@ -13,7 +13,12 @@ import authRoutes from "./routes/auth.routes.js";
 const app = express();
 connectDB();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: "http://localhost:5173", // Domaine du frontend
+    credentials: true, // Autorise l'envoi des cookies
+  })
+);
 app.use(express.json());
 app.use(cookieParser());
 app.use("/api/auth", authRoutes);

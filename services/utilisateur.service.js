@@ -24,17 +24,6 @@ class UtilisateurService {
     }
   }
 
-  async createUtilisateur(utilisateur) {
-    try {
-      const nouvelUtilisateur = new Utilisateur(utilisateur);
-      nouvelUtilisateur.save();
-      return nouvelUtilisateur;
-    } catch (error) {
-      console.error(`Erreur dans createUtilisateur services: ${error.message}`);
-      throw error;
-    }
-  }
-
   /** utilisateur en paramètre est un objet utilisé pour mettre à jour un utilisateur dans la base de données. */
   async updateUtilisateur(id, utilisateur) {
     try {

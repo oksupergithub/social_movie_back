@@ -36,7 +36,7 @@ class ListeFilmController {
   async createListeFilm(req, res) {
     try {
       const utilisateurId = req.utilisateurId;
-      const { nom, description, films } = req.body;
+      let { nom, description, films } = req.body;
 
       if (!nom) {
         return res.status(400).json({ error: "Nom de la liste manquant" });
