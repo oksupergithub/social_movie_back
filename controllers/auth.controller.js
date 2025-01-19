@@ -38,12 +38,12 @@ class AuthController {
 
   async deconnexion(req, res) {
     try {
-      res.cookie("jwt", "", {
+      res.clearCookie("jwt", "", {
         httpOnly: true,
         expires: new Date(0),
         path: "/",
       });
-      console.log("Cookie supprimé : ", res.cookies.jwt);
+      console.log("Cookie supprimé : ", req.cookies.jwt);
       res.status(200).json({ message: "Deconnexion reussie" });
     } catch (error) {
       res.status(500).json({ error: error.message });
