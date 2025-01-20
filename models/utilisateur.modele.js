@@ -1,5 +1,44 @@
 import mongoose from "mongoose";
 
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Utilisateur:
+ *       type: object
+ *       required:
+ *         - nom
+ *         - prenom
+ *         - pseudo
+ *         - email
+ *         - mot_de_passe
+ *       properties:
+ *         id:
+ *           type: string
+ *           description: ID auto-généré de l'utilisateur
+ *         nom:
+ *           type: string
+ *           description: Nom de l'utilisateur
+ *         prenom:
+ *           type: string
+ *           description: Prénom de l'utilisateur
+ *         pseudo:
+ *           type: string
+ *           description: Pseudo unique de l'utilisateur
+ *         email:
+ *           type: string
+ *           format: email
+ *           description: Email de l'utilisateur
+ *         mot_de_passe:
+ *           type: string
+ *           format: password
+ *           description: Mot de passe de l'utilisateur
+ *         date_creation:
+ *           type: string
+ *           format: date-time
+ *           description: Date de création de l'utilisateur
+ */
+// Votre schéma mongoose ou définition de modèle ici
 const UtilisateurSchema = new mongoose.Schema({
   nom: { type: String, required: true },
   prenom: { type: String, required: true },
